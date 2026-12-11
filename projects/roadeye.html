@@ -64,6 +64,7 @@
           <video
             class="detail-video"
             controls
+            muted
             preload="metadata"
             aria-label="Introducing RoadEye product video"
           >
@@ -141,6 +142,7 @@
           <video
             class="detail-video"
             controls
+            muted
             preload="metadata"
             aria-label="Intro to RoadEye video"
           >
@@ -733,7 +735,6 @@
           <video
             class="detail-video"
             controls
-            autoplay
             muted
             preload="metadata"
             aria-label="RoadEye Ordering Platform demonstration"
@@ -751,7 +752,6 @@
           <video
             class="detail-video"
             controls
-            autoplay
             muted
             preload="metadata"
             aria-label="RoadEye demonstration"
@@ -800,7 +800,6 @@
           <video
             class="detail-video"
             controls
-            autoplay
             muted
             preload="metadata"
             aria-label="RoadEye testing and proof"
@@ -997,5 +996,28 @@
         </div>
       </article>
     </main>
+    <script>
+      const roadeyeVideoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              video.play().catch((error) => {
+                if (error.name !== "AbortError") {
+                  console.error("Could not autoplay RoadEye video.", error);
+                }
+              });
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+
+      document.querySelectorAll(".detail-video").forEach((video) => {
+        roadeyeVideoObserver.observe(video);
+      });
+    </script>
   </body>
 </html>
