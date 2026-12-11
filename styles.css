@@ -149,11 +149,16 @@ body{overflow-x:clip}
 .achievement-title{margin:0 0 10px;font:600 1.08rem var(--display);color:var(--cyan)}
 .recognition-card .achievement-logo{width:46px;height:46px;flex:none;padding:3px;border-radius:10px;background:#fff;object-fit:contain}
 .recognition-card .achievement-logo-wide{width:58px}
-.achievement-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.achievement-gallery figure{margin:0;overflow:hidden;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.achievement-carousel{position:relative;margin-top:22px}
+.achievement-gallery{display:flex;overflow-x:auto;gap:14px;margin-top:0;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.achievement-gallery::-webkit-scrollbar{display:none}
+.achievement-gallery figure{flex:0 0 calc((100% - 28px)/3);margin:0;overflow:hidden;scroll-snap-align:start;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
 .achievement-gallery img{display:block;width:100%;height:250px;padding:10px;object-fit:contain;background:#090e1b}
 .achievement-gallery figcaption{padding:10px 12px;color:var(--muted);font-size:.78rem}
-@media(max-width:620px){.achievement-gallery{grid-template-columns:1fr}}
+.achievement-gallery:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:850px){.achievement-gallery figure{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:620px){.achievement-gallery figure{flex-basis:100%}.achievement-gallery img{height:190px}}
+@media(prefers-reduced-motion:reduce){.achievement-gallery{scroll-behavior:auto}}
 .volunteer-card{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .volunteer-copy{display:flex;align-items:flex-start;gap:18px}
 .volunteer-logo{object-fit:contain;background:#1c1c1c;padding:4px}
