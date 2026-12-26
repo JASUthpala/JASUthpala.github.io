@@ -261,12 +261,12 @@ body{overflow-x:clip}
 .volunteer-gallery{margin-top:20px}
 .volunteer-gallery img{height:320px;padding:0;object-fit:cover}
 @media(max-width:620px){.volunteer-card{padding:16px}.volunteer-copy{gap:12px}.volunteer-gallery img{height:auto;max-height:480px;padding:8px;object-fit:contain}}
-.sports-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sports-grid{display:grid;grid-template-columns:1fr;gap:22px}
 .sports-card{min-width:0;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.sports-card-heading h3{min-height:72px;margin:4px 0 0;font:600 1.35rem/1.25 var(--display)}
+.sports-card-heading h3{min-height:0;margin:4px 0 0;font:600 1.35rem/1.25 var(--display)}
 .sports-card-heading .eyebrow{margin-bottom:8px}
-.sports-carousel{margin-top:18px}
-.sports-gallery figure{flex:0 0 100%}
+.sports-carousel{margin-top:12px}
+.sports-gallery figure{flex:0 0 calc((100% - 42px)/4)}
 .sports-gallery img{height:300px;width:100%;padding:8px;object-fit:cover;background:#090e1b}
 .sports-card-copy{padding-top:22px}
 .sports-card-copy p{color:var(--muted);font-size:.88rem}
@@ -274,8 +274,65 @@ body{overflow-x:clip}
 .sports-card-copy ul{padding-left:20px;color:var(--muted);font-size:.88rem}
 .sports-card-copy li+li{margin-top:5px}
 .sports-card-copy li strong{color:var(--text)}
+.sports-card-copy .sports-achievements,
+.sports-card-copy .sports-participation{
+  display:grid;
+  gap:10px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.sports-card-copy .sports-achievements{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.sports-card-copy .sports-participation{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.sports-card-copy .sports-achievements li,
+.sports-card-copy .sports-participation li{
+  min-height:54px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:rgba(255,255,255,.025);
+}
+.sports-card-copy .sports-achievements li+li,
+.sports-card-copy .sports-participation li+li{
+  margin-top:0;
+}
+.sports-gallery img{
+  animation:sports-photo-motion 7s ease-in-out infinite;
+  transform-origin:center;
+  will-change:transform;
+}
+.sports-gallery figure:nth-child(4n+2) img{animation-delay:-1.75s}
+.sports-gallery figure:nth-child(4n+3) img{animation-delay:-3.5s}
+.sports-gallery figure:nth-child(4n+4) img{animation-delay:-5.25s}
+@keyframes sports-photo-motion{
+  0%,100%{transform:scale(1.03) translateX(-3px)}
+  50%{transform:scale(1.09) translateX(3px)}
+}
 @media(max-width:850px){.sports-grid{grid-template-columns:1fr}.sports-card-heading h3{min-height:0}}
+@media(max-width:850px){.sports-gallery figure{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:850px){
+  .sports-card-copy .sports-achievements,
+  .sports-card-copy .sports-participation{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 @media(max-width:620px){.sports-card{padding:16px}.sports-gallery img{height:240px}.sports-card-copy{padding-top:18px}}
+@media(max-width:620px){.sports-gallery figure{flex-basis:100%}}
+@media(max-width:620px){
+  .sports-card-copy .sports-achievements,
+  .sports-card-copy .sports-participation{
+    grid-template-columns:1fr;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .sports-gallery img{
+    animation:none;
+  }
+}
 .elephant-achievement{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);align-items:center;gap:28px;background:linear-gradient(125deg,rgba(103,232,249,.09),rgba(167,139,250,.07) 58%,var(--panel))}
 .elephant-achievement .eyebrow{margin-bottom:8px}
 .elephant-achievement h2{margin-bottom:14px}
