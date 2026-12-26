@@ -15,6 +15,20 @@ document.querySelectorAll("#navLinks a").forEach((link) => {
   });
 });
 
+document.querySelectorAll("[data-skill-card]").forEach((card) => {
+  const flipCard = () => {
+    const isFlipped = card.classList.toggle("is-flipped");
+    card.setAttribute("aria-pressed", String(isFlipped));
+  };
+
+  card.addEventListener("click", flipCard);
+  card.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    flipCard();
+  });
+});
+
 const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
 const linkedSections = sectionLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
