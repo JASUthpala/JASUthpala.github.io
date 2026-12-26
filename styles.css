@@ -236,3 +236,190 @@ body{overflow-x:clip}
     transition:none;
   }
 }
+
+.project-live-preview{
+  isolation:isolate;
+}
+.project-live-preview::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  pointer-events:none;
+}
+.project-live-preview .project-image{
+  animation:project-preview-breathe 7s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes project-preview-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.035)}
+}
+
+.preview-mri::after{
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#67e8f9,transparent);
+  box-shadow:0 0 16px #67e8f9;
+  animation:mri-scan 3.6s ease-in-out infinite;
+}
+@keyframes mri-scan{
+  0%,8%{top:8%;opacity:0}
+  18%,82%{opacity:.9}
+  92%,100%{top:92%;opacity:0}
+}
+
+.preview-cyber::after{
+  top:28%;
+  left:-12px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#67e8f9;
+  box-shadow:
+    48px 40px 0 #a78bfa,
+    96px -18px 0 #67e8f9,
+    144px 28px 0 #4ade80;
+  animation:cyber-flow 4s linear infinite;
+}
+@keyframes cyber-flow{
+  from{transform:translateX(-10px)}
+  to{transform:translateX(calc(100% + 190px))}
+}
+
+.preview-roadeye::after{
+  left:55%;
+  top:48%;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#67e8f9;
+  box-shadow:0 0 12px #67e8f9;
+  animation:roadeye-route 4.2s ease-in-out infinite;
+}
+@keyframes roadeye-route{
+  0%,100%{transform:translate(-75px,34px)}
+  25%{transform:translate(-26px,-24px)}
+  50%{transform:translate(36px,-48px)}
+  75%{transform:translate(82px,2px)}
+}
+
+.preview-peraverse::after{
+  left:58%;
+  top:18%;
+  width:35%;
+  height:55%;
+  border:2px solid rgba(103,232,249,.8);
+  border-radius:8px;
+  box-shadow:0 0 22px rgba(103,232,249,.38),inset 0 0 18px rgba(103,232,249,.12);
+  animation:kiosk-pulse 3.2s ease-in-out infinite;
+}
+@keyframes kiosk-pulse{
+  0%,100%{opacity:.18;transform:scale(.96)}
+  50%{opacity:.9;transform:scale(1)}
+}
+
+.preview-elephant::after{
+  left:64%;
+  top:45%;
+  width:98px;
+  height:98px;
+  margin:-49px 0 0 -49px;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 76%,rgba(103,232,249,.75));
+  animation:radar-sweep 3.2s linear infinite;
+}
+@keyframes radar-sweep{
+  to{transform:rotate(360deg)}
+}
+
+.preview-line-robot::after{
+  left:24%;
+  top:68%;
+  width:28px;
+  height:18px;
+  border:2px solid #67e8f9;
+  border-radius:4px;
+  background:#10182a;
+  box-shadow:
+    0 10px 0 -7px #67e8f9,
+    0 -10px 0 -7px #67e8f9;
+  animation:robot-drive 4s ease-in-out infinite;
+}
+@keyframes robot-drive{
+  0%,100%{transform:translateX(-20px)}
+  50%{transform:translateX(165px)}
+}
+
+.preview-rps::after{
+  content:"✊";
+  left:50%;
+  top:48%;
+  font-size:3.2rem;
+  line-height:1;
+  color:#dffaff;
+  text-shadow:0 0 18px #67e8f9;
+  animation:rps-choice 3.6s ease-in-out infinite;
+}
+@keyframes rps-choice{
+  0%,100%{content:"✊";transform:translate(-50%,-50%) scale(.82)}
+  33%{content:"✋";transform:translate(-50%,-50%) scale(1)}
+  66%{content:"✌";transform:translate(-50%,-50%) scale(.82)}
+}
+
+.preview-solar::after{
+  left:68%;
+  top:27%;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#67e8f9;
+  box-shadow:0 0 18px #67e8f9,0 0 42px rgba(103,232,249,.55);
+  animation:solar-pulse 3s ease-in-out infinite;
+}
+@keyframes solar-pulse{
+  0%,100%{transform:scale(.75);opacity:.55}
+  50%{transform:scale(1.15);opacity:1}
+}
+
+.preview-snake::after{
+  left:12%;
+  top:61%;
+  width:13px;
+  height:13px;
+  border-radius:4px;
+  background:#4ade80;
+  box-shadow:0 0 14px #4ade80;
+  animation:snake-move 4.2s ease-in-out infinite;
+}
+@keyframes snake-move{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(75px,-22px)}
+  50%{transform:translate(150px,0)}
+  75%{transform:translate(75px,22px)}
+}
+
+.preview-lecture::after{
+  left:25%;
+  top:28%;
+  width:52%;
+  height:4px;
+  border-radius:4px;
+  background:#67e8f9;
+  box-shadow:
+    0 22px 0 rgba(103,232,249,.62),
+    0 44px 0 rgba(167,139,250,.62),
+    0 66px 0 rgba(103,232,249,.42);
+  animation:lecture-process 3.8s ease-in-out infinite;
+}
+@keyframes lecture-process{
+  0%,100%{transform:translateY(-12px);opacity:.25}
+  50%{transform:translateY(28px);opacity:.95}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .project-live-preview .project-image,
+  .project-live-preview::after{
+    animation:none;
+  }
+}
