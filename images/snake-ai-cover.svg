@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">SnakeAI cover</title>
+  <desc id="desc">A glowing green snake on a game board connected to a neural network</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07131f"/>
+      <stop offset=".55" stop-color="#102737"/>
+      <stop offset="1" stop-color="#30234b"/>
+    </linearGradient>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#67e8f9" stroke-width="2">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200M0 640H1200"/>
+    <path d="M80 0V675M160 0V675M240 0V675M320 0V675M400 0V675M480 0V675M560 0V675M640 0V675M720 0V675M800 0V675M880 0V675M960 0V675M1040 0V675M1120 0V675"/>
+  </g>
+  <rect x="72" y="80" width="630" height="515" rx="28" fill="#07111c" stroke="#67e8f9" stroke-opacity=".35" stroke-width="3"/>
+  <g fill="#4ade80" filter="url(#glow)">
+    <rect x="143" y="410" width="68" height="68" rx="22"/>
+    <rect x="198" y="410" width="68" height="68" rx="22"/>
+    <rect x="253" y="410" width="68" height="68" rx="22"/>
+    <rect x="308" y="410" width="68" height="68" rx="22"/>
+    <rect x="363" y="410" width="68" height="68" rx="22"/>
+    <rect x="418" y="410" width="68" height="68" rx="22"/>
+    <rect x="473" y="410" width="68" height="68" rx="22"/>
+    <rect x="528" y="410" width="68" height="68" rx="22"/>
+  </g>
+  <circle cx="576" cy="444" r="34" fill="#67e8f9" filter="url(#glow)"/>
+  <circle cx="563" cy="435" r="5" fill="#07131f"/>
+  <circle cx="590" cy="435" r="5" fill="#07131f"/>
+  <circle cx="214" cy="181" r="31" fill="#fb7185" filter="url(#glow)"/>
+  <g stroke="#a78bfa" stroke-width="4" opacity=".75">
+    <path d="M760 155L845 245L760 335M845 245L935 170M845 245L935 320M935 170L1045 235M935 320L1045 235"/>
+  </g>
+  <g fill="#a78bfa" filter="url(#glow)">
+    <circle cx="760" cy="155" r="19"/><circle cx="760" cy="335" r="19"/><circle cx="845" cy="245" r="26"/>
+    <circle cx="935" cy="170" r="19"/><circle cx="935" cy="320" r="19"/><circle cx="1045" cy="235" r="28"/>
+  </g>
+  <text x="790" y="470" fill="#eef3ff" font-family="Arial,sans-serif" font-size="48" font-weight="700">SNAKE<tspan fill="#67e8f9">AI</tspan></text>
+  <text x="790" y="515" fill="#9ba9c2" font-family="Arial,sans-serif" font-size="22">REINFORCEMENT LEARNING</text>
+</svg>

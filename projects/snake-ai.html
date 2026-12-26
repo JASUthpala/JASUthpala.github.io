@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SnakeAI, a Python reinforcement-learning Snake game." />
+    <title>SnakeAI — Sandali Uthpala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav detail-container" aria-label="Main navigation">
+        <a class="brand" href="../index.html">SU<span>.</span></a>
+        <a class="detail-back" href="../index.html#projects">← Back to projects</a>
+      </nav>
+    </header>
+    <main class="project-detail">
+      <article class="detail-container">
+        <div class="detail-heading">
+          <p class="eyebrow">MINI PROJECT · PYTHON · REINFORCEMENT LEARNING</p>
+          <h1>SnakeAI</h1>
+          <p class="detail-summary">A classic Snake game enhanced with a PyTorch-based agent that learns from reward signals and improves its decisions over time.</p>
+          <div class="tag-list detail-tags">
+            <span>Python</span><span>Pygame</span><span>PyTorch</span><span>NumPy</span><span>Matplotlib</span>
+          </div>
+        </div>
+        <img class="detail-media" src="../images/snake-ai-cover.svg" alt="SnakeAI neural-learning game illustration" />
+        <section class="detail-panel">
+          <h2>Project status</h2>
+          <p><strong>Working locally.</strong> The project runs from a local Python environment and includes the game, agent, model, dependencies, demo videos and screenshots.</p>
+        </section>
+        <section class="detail-panel">
+          <h2>Purpose</h2>
+          <p>SnakeAI combines a familiar arcade game with a reinforcement-learning agent that learns to avoid walls, eat food and survive longer. It is a practical introduction to state representation, reward-based learning and PyTorch model training.</p>
+          <ul>
+            <li>Reinforcement-learning basics</li>
+            <li>Game AI behavior and state representation</li>
+            <li>PyTorch-based model training</li>
+            <li>Python game development with Pygame</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Features</h2>
+          <ul>
+            <li>Classic Snake gameplay with a graphical interface</li>
+            <li>AI agent trained to improve gameplay over time</li>
+            <li>Neural-network model and Q-learning-inspired training loop</li>
+            <li>Adjustable game speed settings</li>
+            <li>Reward-based agent learning from gameplay states</li>
+            <li>Interactive game experience with multiple speed options</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Technologies used</h2>
+          <ul>
+            <li>Python</li>
+            <li>Pygame for the game interface</li>
+            <li>PyTorch for the neural network and training logic</li>
+            <li>NumPy for numerical calculations</li>
+            <li>Matplotlib for training visualization support</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>How it works</h2>
+          <ol>
+            <li>The game creates a Snake board and spawns food at random positions.</li>
+            <li>The AI agent observes danger and food-direction information.</li>
+            <li>The agent chooses one of three actions: move left, straight or right.</li>
+            <li>The game rewards survival and food collection.</li>
+            <li>The model updates from reward signals and learns better decisions.</li>
+          </ol>
+        </section>
+        <section class="detail-panel">
+          <h2>Demo videos</h2>
+          <p>Both demos play automatically and loop silently for a quick overview.</p>
+          <video class="detail-video" autoplay loop muted playsinline controls preload="metadata" aria-label="SnakeAI first demo">
+            <source src="../images/SnakeAI/verision_1.mp4" type="video/mp4" />
+          </video>
+          <video class="detail-video" autoplay loop muted playsinline controls preload="metadata" aria-label="SnakeAI second demo" style="margin-top:20px">
+            <source src="../images/SnakeAI/version_2.mp4" type="video/mp4" />
+          </video>
+        </section>
+        <section class="detail-panel">
+          <h2>Gameplay screenshots</h2>
+          <div class="detail-gallery">
+            <figure><img src="../images/SnakeAI/During%20Game.png" alt="SnakeAI game in progress" loading="lazy" /><figcaption>AI gameplay in progress</figcaption></figure>
+            <figure><img src="../images/SnakeAI/Select%20Speed.png" alt="SnakeAI speed selection screen" loading="lazy" /><figcaption>Adjustable speed selection</figcaption></figure>
+            <figure><img src="../images/SnakeAI/Game%20over.png" alt="SnakeAI game over screen" loading="lazy" /><figcaption>Game-over and score state</figcaption></figure>
+          </div>
+        </section>
+        <section class="detail-panel">
+          <h2>Quick start</h2>
+          <pre><code>cd "d:\Mini-Projects\SnakeAI"
+python -m pip install -r requirements.txt
+python snake_game.py</code></pre>
+        </section>
+        <section class="detail-panel">
+          <h2>Project files</h2>
+          <ul>
+            <li><code>snake_game.py</code> — game logic and rendering</li>
+            <li><code>agent.py</code> — AI agent decision logic</li>
+            <li><code>model.py</code> — neural network and training logic</li>
+            <li><code>requirements.txt</code> — project dependencies</li>
+            <li><code>Video/</code> — demo videos</li>
+            <li><code>images/</code> — gameplay screenshots</li>
+          </ul>
+        </section>
+        <div class="detail-footer">
+          <a href="https://github.com/JASUthpala/Mini-Projects/tree/main" target="_blank" rel="noreferrer">GitHub repository ↗</a>
+          <a href="../index.html#projects">All projects →</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lecture-AI, a local lecture summarization and question-generation assistant." />
+    <title>Lecture-AI — Sandali Uthpala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav detail-container" aria-label="Main navigation">
+        <a class="brand" href="../index.html">SU<span>.</span></a>
+        <a class="detail-back" href="../index.html#projects">← Back to projects</a>
+      </nav>
+    </header>
+    <main class="project-detail">
+      <article class="detail-container">
+        <div class="detail-heading">
+          <p class="eyebrow">MINI PROJECT · LOCAL AI · STUDY ASSISTANT</p>
+          <h1>Lecture-AI</h1>
+          <p class="detail-summary">A local study assistant that converts lecture PDFs and audio into summaries and practice questions, with no paid AI API required.</p>
+          <div class="tag-list detail-tags">
+            <span>Python</span><span>Flask</span><span>Whisper</span><span>Transformers</span><span>PyMuPDF</span>
+          </div>
+        </div>
+        <img class="detail-media" src="../images/lecture-ai-cover.svg" alt="Lecture-AI document-to-study-material illustration" />
+        <section class="detail-panel">
+          <h2>Project status</h2>
+          <p><strong>Working locally.</strong> The Flask backend and browser frontend run on the local machine.</p>
+        </section>
+        <section class="detail-panel">
+          <h2>Purpose</h2>
+          <p>Lecture-AI helps students turn lectures into useful revision materials. It accepts PDFs and audio files, extracts the content, summarizes key ideas and generates study questions for faster review.</p>
+          <ul>
+            <li>Review class material quickly</li>
+            <li>Convert lectures into readable notes</li>
+            <li>Generate practice questions automatically</li>
+            <li>Work offline without paid AI APIs</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Requirements</h2>
+          <ul>
+            <li>Python 3.10+</li>
+            <li>Flask</li>
+            <li>Torch</li>
+            <li>Transformers</li>
+            <li>OpenAI Whisper</li>
+            <li>PyMuPDF</li>
+            <li>A browser to open the frontend</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Features</h2>
+          <ul>
+            <li>Accepts lecture PDFs as input</li>
+            <li>Accepts MP3 and WAV lecture audio</li>
+            <li>Extracts text from PDF documents automatically</li>
+            <li>Transcribes audio using Whisper AI</li>
+            <li>Summarizes lecture content with a local AI model</li>
+            <li>Generates questions from lecture content</li>
+            <li>Provides a simple browser upload interface</li>
+            <li>Runs locally without paid services</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Technologies used</h2>
+          <ul>
+            <li>Python</li>
+            <li>Flask for the backend API</li>
+            <li>HTML, CSS and JavaScript for the frontend</li>
+            <li>PyMuPDF for PDF text extraction</li>
+            <li>OpenAI Whisper for audio transcription</li>
+            <li>Hugging Face Transformers for local summarization and question generation</li>
+            <li>Torch for running local machine-learning models</li>
+          </ul>
+        </section>
+        <section class="detail-panel">
+          <h2>Project architecture</h2>
+          <p>The backend handles upload, file detection, PDF extraction, audio transcription, summarization and question generation. The frontend provides the upload interface and displays the generated results.</p>
+          <ol>
+            <li>A student uploads a PDF or lecture audio file.</li>
+            <li>The Flask backend receives the file.</li>
+            <li>The backend detects the file type.</li>
+            <li>PDF text or Whisper transcription is processed locally.</li>
+            <li>Local AI models create a summary and questions.</li>
+            <li>The frontend displays the result for review.</li>
+          </ol>
+        </section>
+        <section class="detail-panel">
+          <h2>How it helps students</h2>
+          <p>Lecture-AI reduces the effort of manual revision. Students can quickly get a clear summary of key points, turn audio lectures into text, review important concepts and prepare for quizzes or exams with generated questions.</p>
+        </section>
+        <section class="detail-panel">
+          <h2>Demo video</h2>
+          <video class="detail-video" autoplay loop muted playsinline controls preload="metadata" aria-label="Lecture-AI demo">
+            <source src="../images/Lecture-AI/lecture_AI_1.mp4" type="video/mp4" />
+          </video>
+        </section>
+        <section class="detail-panel">
+          <h2>Application screenshots</h2>
+          <div class="detail-gallery detail-gallery-two">
+            <figure><img src="../images/Lecture-AI/app1.png" alt="Lecture-AI welcome and instructions screen" loading="lazy" /><figcaption>Lecture-AI introduction and instructions</figcaption></figure>
+            <figure><img src="../images/Lecture-AI/app2.png" alt="Lecture-AI upload, summary and questions screen" loading="lazy" /><figcaption>Upload, summary and generated questions</figcaption></figure>
+          </div>
+        </section>
+        <section class="detail-panel">
+          <h2>How it works</h2>
+          <ol>
+            <li>The user uploads a PDF, MP3 or WAV file.</li>
+            <li>The Flask backend saves the file in the uploads folder.</li>
+            <li>PDF text is extracted or Whisper transcribes the audio.</li>
+            <li>A local open-source model creates the summary.</li>
+            <li>A second local model generates questions.</li>
+            <li>The frontend displays the summary and questions.</li>
+          </ol>
+        </section>
+        <section class="detail-panel">
+          <h2>Quick start</h2>
+          <pre><code># 1. Start backend
+cd "d:\Mini-Projects\Lecture-AI\backend"
+C:\Python313\python.exe app.py
+
+# 2. Start frontend in another terminal
+cd "d:\Mini-Projects\Lecture-AI\frontend"
+C:\Python313\python.exe -m http.server 8000
+
+# 3. Open in browser
+http://127.0.0.1:8000</code></pre>
+        </section>
+        <section class="detail-panel">
+          <h2>Project demo flow</h2>
+          <pre><code>User uploads lecture file
+  → Frontend sends file to Flask backend
+  → Backend detects file type
+     ├─ PDF → Extract text
+     └─ MP3/WAV → Whisper transcribes audio
+  → Local AI creates summary
+  → Local AI creates questions
+  → Frontend displays results</code></pre>
+        </section>
+        <section class="detail-panel">
+          <h2>Troubleshooting</h2>
+          <ul>
+            <li>If the backend does not start, verify Python and the dependencies.</li>
+            <li>If the browser cannot connect, confirm Flask is running on port 5000.</li>
+            <li>Use a PDF, MP3 or WAV file when the app does not recognize an upload.</li>
+            <li>The first AI run may be slow while model weights download locally.</li>
+            <li>Try a shorter or clearer audio file if transcription is inaccurate.</li>
+            <li>Use a longer lecture file if the summary is incomplete.</li>
+          </ul>
+        </section>
+        <div class="detail-footer">
+          <a href="https://github.com/JASUthpala/Mini-Projects/tree/main" target="_blank" rel="noreferrer">GitHub repository ↗</a>
+          <a href="../index.html#projects">All projects →</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
