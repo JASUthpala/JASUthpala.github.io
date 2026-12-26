@@ -192,6 +192,14 @@ conferenceTopics.forEach((topic) => {
   });
 });
 
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".conference-topic")) return;
+
+  conferenceTopics.forEach((topic) => {
+    topic.open = false;
+  });
+});
+
 const timelineItems = [
   ...document.querySelectorAll("#experience .timeline-item"),
 ];
