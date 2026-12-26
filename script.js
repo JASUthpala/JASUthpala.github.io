@@ -176,6 +176,22 @@ window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true }
 window.addEventListener("resize", scheduleActiveSectionUpdate);
 updateActiveSection();
 
+const conferenceTopics = [
+  ...document.querySelectorAll(".conference-topic"),
+];
+
+conferenceTopics.forEach((topic) => {
+  topic.addEventListener("toggle", () => {
+    if (!topic.open) return;
+
+    conferenceTopics.forEach((otherTopic) => {
+      if (otherTopic !== topic) {
+        otherTopic.open = false;
+      }
+    });
+  });
+});
+
 const timelineItems = [
   ...document.querySelectorAll("#experience .timeline-item"),
 ];

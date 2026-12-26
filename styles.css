@@ -113,10 +113,13 @@ body{overflow-x:clip}
 .conference-tags{margin:20px 0 0;color:#fff;font-size:.82rem;font-weight:700}
 .conference-topic-list{
   display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
   gap:12px;
   margin:22px 0 26px;
 }
 .conference-topic{
+  align-self:start;
   overflow:hidden;
   border:1px solid var(--line);
   border-radius:12px;
@@ -178,6 +181,11 @@ body{overflow-x:clip}
   .conference-topic[open] .conference-topic-content{
     animation:none;
     transition:none;
+  }
+}
+@media(max-width:620px){
+  .conference-topic-list{
+    grid-template-columns:1fr;
   }
 }
 @media(max-width:620px){.projects-showcase,.detail-gallery{grid-template-columns:1fr}.project-links{align-items:flex-start}.project-links a{font-size:.74rem}.experience-logo{width:46px;height:46px}.timeline-body{gap:10px}.detail-container{width:min(100% - 34px,900px)}.project-detail{padding-top:45px}.detail-panel,.industrial-visit{padding:20px}.detail-footer{flex-direction:column}.detail-gallery img{height:auto;max-height:300px;object-fit:contain}}
