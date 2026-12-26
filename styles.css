@@ -218,3 +218,21 @@ body{overflow-x:clip}
 .research-table tbody th{font-weight:600}
 @media(max-width:760px){.research-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.research-gallery{grid-template-columns:1fr}.research-gallery img{max-height:none}.research-architecture-image{max-height:560px}}
+.timeline-reveal-ready{
+  opacity:0;
+  transform:translateX(80px);
+  transition:
+    opacity .65s cubic-bezier(.22,1,.36,1) var(--timeline-reveal-delay),
+    transform .65s cubic-bezier(.22,1,.36,1) var(--timeline-reveal-delay);
+}
+.timeline-reveal-ready.timeline-reveal-visible{
+  opacity:1;
+  transform:translateX(0);
+}
+@media(prefers-reduced-motion:reduce){
+  .timeline-reveal-ready{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}

@@ -176,6 +176,38 @@ window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true }
 window.addEventListener("resize", scheduleActiveSectionUpdate);
 updateActiveSection();
 
+const timelineItems = [
+  ...document.querySelectorAll("#experience .timeline-item"),
+];
+
+if (
+  timelineItems.length &&
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  timelineItems.forEach((item, index) => {
+    item.classList.add("timeline-reveal-ready");
+    item.style.setProperty(
+      "--timeline-reveal-delay",
+      `${index * 140}ms`,
+    );
+  });
+
+  const timelineObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("timeline-reveal-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+  );
+
+  timelineItems.forEach((item) => timelineObserver.observe(item));
+}
+
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const revealTargets = [
     ...document.querySelectorAll("main > section:not(#home)"),
