@@ -37,7 +37,6 @@ const linkedSections = sectionLinks
 document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
   const gallery = carousel.querySelector(".industrial-gallery");
   const slides = [...gallery.querySelectorAll("figure")];
-  const nextButton = carousel.querySelector("[data-gallery-next]");
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
@@ -63,6 +62,49 @@ document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
     return slides.length * (slideWidth + gap);
   };
 
+  let animationFrame;
+
+  const cancelGalleryAnimation = () => {
+    if (animationFrame) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = undefined;
+    }
+    gallery.style.removeProperty("scroll-snap-type");
+  };
+
+  const animateGalleryForward = (distance, onComplete) => {
+    cancelGalleryAnimation();
+
+    const startLeft = gallery.scrollLeft;
+    const targetLeft = startLeft + distance;
+    const duration = 1400;
+    const startTime = performance.now();
+
+    gallery.style.scrollSnapType = "none";
+
+    const animate = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress =
+        progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      gallery.scrollLeft =
+        startLeft + (targetLeft - startLeft) * easedProgress;
+
+      if (progress < 1) {
+        animationFrame = window.requestAnimationFrame(animate);
+      } else {
+        animationFrame = undefined;
+        gallery.style.removeProperty("scroll-snap-type");
+        onComplete?.();
+      }
+    };
+
+    animationFrame = window.requestAnimationFrame(animate);
+  };
+
   const resetLoopPosition = () => {
     const cycleWidth = getCycleWidth();
     if (gallery.scrollLeft < cycleWidth - 1) return;
@@ -84,40 +126,41 @@ document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
     { passive: true },
   );
 
-  const moveGalleryForward = () => {
+  const moveGalleryForward = (onComplete) => {
     const slideWidth = slides[0].getBoundingClientRect().width;
     const gap = parseFloat(getComputedStyle(gallery).columnGap);
-    const behavior = prefersReducedMotion.matches
-      ? "auto"
-      : "smooth";
+    const distance = slideWidth + gap;
 
-    gallery.scrollTo({
-      left: gallery.scrollLeft + slideWidth + gap,
-      behavior,
-    });
+    if (prefersReducedMotion.matches) {
+      gallery.scrollLeft += distance;
+      return;
+    }
+
+    animateGalleryForward(distance, onComplete);
   };
 
-  nextButton.addEventListener("click", moveGalleryForward);
-
   let isVisible = false;
-  let autoplayTimer;
+  let isAutoplayRunning = false;
 
   const stopAutoplay = () => {
-    window.clearInterval(autoplayTimer);
-    autoplayTimer = undefined;
+    isAutoplayRunning = false;
+    cancelGalleryAnimation();
   };
 
   const startAutoplay = () => {
     if (
       !isVisible ||
       prefersReducedMotion.matches ||
-      autoplayTimer
+      isAutoplayRunning
     ) {
       return;
     }
 
-    autoplayTimer = window.setInterval(() => {
+    isAutoplayRunning = true;
+
+    const scheduleNextSlide = () => {
       if (
+        !isAutoplayRunning ||
         !isVisible ||
         prefersReducedMotion.matches
       ) {
@@ -125,8 +168,13 @@ document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
         return;
       }
 
-      moveGalleryForward();
-    }, 2500);
+      moveGalleryForward(() => {
+        resetLoopPosition();
+        scheduleNextSlide();
+      });
+    };
+
+    scheduleNextSlide();
   };
 
   const visibilityObserver = new IntersectionObserver(
