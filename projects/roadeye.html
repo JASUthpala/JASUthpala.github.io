@@ -876,15 +876,6 @@
             aria-roledescription="carousel"
             aria-label="INSL 2026 achievement photos"
           >
-            <div class="gallery-controls">
-              <button
-                type="button"
-                data-achievement-next
-                aria-label="Show next INSL achievement image"
-              >
-                &rarr;
-              </button>
-            </div>
             <div class="achievement-gallery" tabindex="0">
               <figure>
                 <img
@@ -1311,9 +1302,6 @@
         const achievementSlides = [
           ...achievementGallery.querySelectorAll("figure"),
         ];
-        const nextAchievementButton = achievementCarousel.querySelector(
-          "[data-achievement-next]",
-        );
         const prefersReducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         );
@@ -1372,31 +1360,74 @@
           { passive: true },
         );
 
-        const moveAchievementGalleryForward = () => {
+        let animationFrame;
+
+        const cancelAchievementAnimation = () => {
+          if (animationFrame) {
+            window.cancelAnimationFrame(animationFrame);
+            animationFrame = undefined;
+          }
+          achievementGallery.style.removeProperty("scroll-snap-type");
+        };
+
+        const animateAchievementForward = (distance, onComplete) => {
+          cancelAchievementAnimation();
+
+          const startLeft = achievementGallery.scrollLeft;
+          const targetLeft = startLeft + distance;
+          const duration = 1400;
+          const startTime = performance.now();
+
+          achievementGallery.style.scrollSnapType = "none";
+
+          const animate = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress =
+              progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+            achievementGallery.scrollLeft =
+              startLeft + (targetLeft - startLeft) * easedProgress;
+
+            if (progress < 1) {
+              animationFrame = window.requestAnimationFrame(animate);
+            } else {
+              animationFrame = undefined;
+              achievementGallery.style.removeProperty("scroll-snap-type");
+              onComplete?.();
+            }
+          };
+
+          animationFrame = window.requestAnimationFrame(animate);
+        };
+
+        const moveAchievementGalleryForward = (onComplete) => {
           const slideWidth =
             achievementSlides[0].getBoundingClientRect().width;
           const gap = parseFloat(
             getComputedStyle(achievementGallery).columnGap,
           );
-          achievementGallery.scrollTo({
-            left: achievementGallery.scrollLeft + slideWidth + gap,
-            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-          });
-        };
+          const distance = slideWidth + gap;
 
-        nextAchievementButton.addEventListener(
-          "click",
-          moveAchievementGalleryForward,
-        );
+          if (prefersReducedMotion.matches) {
+            achievementGallery.scrollLeft += distance;
+            onComplete?.();
+            return;
+          }
+
+          animateAchievementForward(distance, onComplete);
+        };
 
         let isAchievementCarouselVisible = false;
         let isAchievementCarouselHovered = false;
         let isAchievementCarouselFocused = false;
-        let autoplayTimer;
+        let isAchievementAutoplayRunning = false;
 
         const stopAchievementAutoplay = () => {
-          window.clearInterval(autoplayTimer);
-          autoplayTimer = undefined;
+          isAchievementAutoplayRunning = false;
+          cancelAchievementAnimation();
         };
 
         const startAchievementAutoplay = () => {
@@ -1406,13 +1437,16 @@
             isAchievementCarouselFocused ||
             document.hidden ||
             prefersReducedMotion.matches ||
-            autoplayTimer
+            isAchievementAutoplayRunning
           ) {
             return;
           }
 
-          autoplayTimer = window.setInterval(() => {
+          isAchievementAutoplayRunning = true;
+
+          const scheduleNextSlide = () => {
             if (
+              !isAchievementAutoplayRunning ||
               !isAchievementCarouselVisible ||
               isAchievementCarouselHovered ||
               isAchievementCarouselFocused ||
@@ -1423,8 +1457,13 @@
               return;
             }
 
-            moveAchievementGalleryForward();
-          }, 2000);
+            moveAchievementGalleryForward(() => {
+              resetAchievementLoop();
+              scheduleNextSlide();
+            });
+          };
+
+          scheduleNextSlide();
         };
 
         achievementCarousel.addEventListener("mouseenter", () => {
