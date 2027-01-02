@@ -228,6 +228,10 @@ body{overflow-x:clip}
 .industrial-visit-copy h3{font:600 1.45rem var(--display);margin:0 0 12px}
 .industrial-visit-copy p:not(.eyebrow){color:var(--muted)}
 .gallery-carousel{position:relative;margin-top:24px}
+.carousel-next{position:absolute;top:50%;right:12px;z-index:10;width:44px;height:44px;transform:translateY(-50%);display:grid;place-items:center;pointer-events:auto;border:1px solid rgba(103,232,249,.55);border-radius:50%;background:rgba(9,14,27,.88);color:#67e8f9;font-size:1.35rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background .2s,border-color .2s,transform .2s}
+.carousel-next:hover{background:rgba(103,232,249,.18);border-color:#67e8f9;transform:translateY(-50%) scale(1.05)}
+.carousel-next:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+.sports-carousel .carousel-next{top:50%;right:12px}
 .industrial-gallery{display:flex;overflow-x:auto;gap:14px;margin-top:0;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
 .industrial-gallery::-webkit-scrollbar{display:none}
 .industrial-gallery figure{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start}

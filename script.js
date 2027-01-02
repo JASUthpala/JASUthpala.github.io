@@ -41,6 +41,9 @@ document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
     "(prefers-reduced-motion: reduce)",
   );
 
+  const nextButton = carousel.querySelector(".carousel-next");
+  if (!nextButton) return;
+
   slides.forEach((slide, index) => {
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
@@ -176,6 +179,24 @@ document.querySelectorAll(".gallery-carousel").forEach((carousel) => {
 
     scheduleNextSlide();
   };
+
+  nextButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    stopAutoplay();
+    const slideWidth = slides[0].getBoundingClientRect().width;
+    const gap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0;
+    gallery.scrollTo({
+      left: gallery.scrollLeft + slideWidth + gap,
+      behavior: prefersReducedMotion.matches ? "instant" : "smooth",
+    });
+
+    window.setTimeout(() => {
+      resetLoopPosition();
+      if (isVisible) startAutoplay();
+    }, prefersReducedMotion.matches ? 0 : 500);
+  });
 
   const visibilityObserver = new IntersectionObserver(
     ([entry]) => {
