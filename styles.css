@@ -20,7 +20,7 @@
 .project-links a:last-child{text-align:right}
 .floating-tag{
   will-change:left,top,right,bottom;
-  animation-duration:28s;
+  animation-duration:50s;
   animation-timing-function:linear;
   animation-iteration-count:infinite;
 }
