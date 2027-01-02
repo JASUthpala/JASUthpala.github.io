@@ -26,6 +26,11 @@
 }
 .tag-code{animation-name:orbit-code}
 .tag-idea{animation-name:orbit-idea}
+.tag-team{
+  right:25px;
+  bottom:210px;
+  animation-name:orbit-team;
+}
 @keyframes orbit-code{
   0%,100%{left:-10px;top:80px}
   12.5%{left:35px;top:18px}
@@ -45,6 +50,16 @@
   62.5%{right:300px;bottom:285px}
   75%{right:180px;bottom:335px}
   87.5%{right:35px;bottom:285px}
+}
+@keyframes orbit-team{
+  0%,100%{right:25px;bottom:210px}
+  12.5%{right:125px;bottom:300px}
+  25%{right:260px;bottom:290px}
+  37.5%{right:365px;bottom:205px}
+  50%{right:320px;bottom:75px}
+  62.5%{right:190px;bottom:-5px}
+  75%{right:55px;bottom:25px}
+  87.5%{right:-15px;bottom:120px}
 }
 @media(max-width:620px){
   .floating-tag{animation:none}
