@@ -18,6 +18,40 @@
 .project-image-visual .visual-kicker{position:absolute;left:18px;top:18px;padding:5px 8px;border-radius:4px;background:#0b1020b8}
 .project-links{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .project-links a:last-child{text-align:right}
+.floating-tag{
+  will-change:left,top,right,bottom;
+  animation-duration:28s;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+.tag-code{animation-name:orbit-code}
+.tag-idea{animation-name:orbit-idea}
+@keyframes orbit-code{
+  0%,100%{left:-10px;top:80px}
+  12.5%{left:35px;top:18px}
+  25%{left:150px;top:-5px}
+  37.5%{left:285px;top:32px}
+  50%{left:355px;top:150px}
+  62.5%{left:315px;top:280px}
+  75%{left:190px;top:340px}
+  87.5%{left:45px;top:285px}
+}
+@keyframes orbit-idea{
+  0%,100%{right:-5px;bottom:65px}
+  12.5%{right:45px;bottom:8px}
+  25%{right:170px;bottom:-15px}
+  37.5%{right:300px;bottom:25px}
+  50%{right:355px;bottom:155px}
+  62.5%{right:300px;bottom:285px}
+  75%{right:180px;bottom:335px}
+  87.5%{right:35px;bottom:285px}
+}
+@media(max-width:620px){
+  .floating-tag{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .floating-tag{animation:none}
+}
 
 .scroll-cue{display:inline-flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid rgba(103,232,249,.45);border-radius:999px;background:rgba(103,232,249,.12);box-shadow:0 0 24px rgba(103,232,249,.12);color:var(--text);font-size:.72rem;font-weight:700;letter-spacing:1.6px;transition:background .2s,border-color .2s,box-shadow .2s}
 .scroll-cue:hover{background:rgba(103,232,249,.2);border-color:var(--cyan);box-shadow:0 0 28px rgba(103,232,249,.22)}
