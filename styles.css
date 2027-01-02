@@ -24,6 +24,8 @@
 }
 .floating-tag{
   will-change:left,top,right,bottom;
+  background:rgba(23,35,58,.15);
+  border-color:rgba(173,194,230,.12);
   animation-duration:50s;
   animation-timing-function:linear;
   animation-iteration-count:infinite;
