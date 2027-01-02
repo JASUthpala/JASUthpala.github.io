@@ -18,6 +18,10 @@
 .project-image-visual .visual-kicker{position:absolute;left:18px;top:18px;padding:5px 8px;border-radius:4px;background:#0b1020b8}
 .project-links{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .project-links a:last-child{text-align:right}
+.orbit-a,
+.orbit-b{
+  z-index:1;
+}
 .floating-tag{
   will-change:left,top,right,bottom;
   animation-duration:50s;
@@ -180,7 +184,7 @@ body{overflow-x:clip}
 .skill-item .devicon-linux-plain,.skill-item .devicon-github-original{color:#fff}
 .skill-item-icon{font-size:1rem;line-height:1}
 @media(max-width:620px){.hero-intro{padding-bottom:.9rem}.hero-name{white-space:normal}.hero-tagline{font-size:clamp(2.7rem,12.5vw,4rem);letter-spacing:-2.8px;padding-top:1.8rem}}
-@media(min-width:851px){.hero-card-wrap{transform:translateY(12px)}.profile-card{top:-9.65rem;left:14px}}
+@media(min-width:851px){.hero-card-wrap{transform:translateY(12px)}.profile-card{top:0;left:0}}
 @media(max-width:800px){.quick-stats{position:relative;top:auto;right:auto;width:min(100%,420px);margin:24px 0 8px;animation:none}}
 @media(max-width:620px){.quick-stats{width:100%;padding:13px}.quick-stat-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quick-stat{grid-template-columns:1fr;gap:2px}.quick-stat span{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.quick-stats{animation:none}}
